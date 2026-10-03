@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file. From versio
 - Add schema cache query logging on `log-query=true` and `log-level=info|debug` by @steve-chavez in #5285
 - Reduce JWT cache memory usage by @mkleczek in #5229
 - Remove deprecated JSPath DSL syntax for `jwt-role-claim-key` config by @taimoorzaeem in #5192
+### Added
+
+- Add config `client-error-format = "rfc9457"` to answer errors as RFC 9457 problem details (`application/problem+json`); a `RAISE SQLSTATE 'PGRST'` message object can carry `type`, `title`, `instance` and extension members
 
 ## [16.4] - 2026-09-24
 

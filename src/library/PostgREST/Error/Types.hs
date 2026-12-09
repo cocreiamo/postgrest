@@ -19,6 +19,8 @@ where
 
 import Protolude
 
+import Data.Aeson qualified as JSON
+
 import PostgREST.Catalog.Identifiers (QualifiedIdentifier (..))
 import PostgREST.Catalog.Relationship (Relationship (..), RelationshipsMap)
 import PostgREST.Catalog.Routine (Routine (..))
@@ -130,6 +132,7 @@ data PgRaiseErrMessage = PgRaiseErrMessage
   , getMessage :: Text
   , getDetails :: Maybe Text
   , getHint :: Maybe Text
+  , getMembers :: JSON.Object -- ^ any other member, for RFC 9457 bodies
   }
 
 data PgRaiseErrDetails = PgRaiseErrDetails
